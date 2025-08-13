@@ -14,14 +14,9 @@ function Router() {
 
   return (
     <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Dashboard} />
-          <Route path="/integrations" component={Integrations} />
-        </>
-      )}
+      <Route path="/" component={Dashboard} />
+      <Route path="/landing" component={Landing} />
+      <Route path="/integrations" component={Integrations} />
       <Route component={NotFound} />
     </Switch>
   );

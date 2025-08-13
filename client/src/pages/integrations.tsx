@@ -52,25 +52,25 @@ export default function Integrations() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Redirect if not authenticated
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, authLoading, toast]);
+  // Skip auth check for demo
+  // useEffect(() => {
+  //   if (!authLoading && !isAuthenticated) {
+  //     toast({
+  //       title: "Unauthorized",
+  //       description: "You are logged out. Logging in again...",
+  //       variant: "destructive",
+  //     });
+  //     setTimeout(() => {
+  //       window.location.href = "/api/login";
+  //     }, 500);
+  //     return;
+  //   }
+  // }, [isAuthenticated, authLoading, toast]);
 
-  // Fetch integrations
+  // Fetch integrations (skip auth for demo)
   const { data: integrations = [], isLoading } = useQuery({
     queryKey: ["/api/integrations"],
-    enabled: isAuthenticated,
+    enabled: true, // Skip auth check for demo
     retry: false,
   });
 
@@ -152,7 +152,7 @@ export default function Integrations() {
     }
   };
 
-  if (authLoading || isLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-dashboard-bg flex items-center justify-center">
         <div className="text-center">
@@ -161,10 +161,6 @@ export default function Integrations() {
         </div>
       </div>
     );
-  }
-
-  if (!isAuthenticated) {
-    return null;
   }
 
   return (

@@ -20,25 +20,25 @@ export default function Dashboard() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Redirect if not authenticated
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, authLoading, toast]);
+  // For demo purposes, skip auth check
+  // useEffect(() => {
+  //   if (!authLoading && !isAuthenticated) {
+  //     toast({
+  //       title: "Unauthorized",
+  //       description: "You are logged out. Logging in again...",
+  //       variant: "destructive",
+  //     });
+  //     setTimeout(() => {
+  //       window.location.href = "/api/login";
+  //     }, 500);
+  //     return;
+  //   }
+  // }, [isAuthenticated, authLoading, toast]);
 
-  // Fetch dashboard data
+  // Fetch dashboard data (skip auth for demo)
   const { data: dashboardData, isLoading } = useQuery({
     queryKey: ["/api/dashboard"],
-    enabled: isAuthenticated,
+    enabled: true, // Skip auth check for demo
     retry: false,
   });
 
@@ -117,7 +117,7 @@ export default function Dashboard() {
     },
   });
 
-  if (authLoading || isLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-dashboard-bg flex items-center justify-center">
         <div className="text-center">
@@ -126,10 +126,6 @@ export default function Dashboard() {
         </div>
       </div>
     );
-  }
-
-  if (!isAuthenticated) {
-    return null;
   }
 
   const metrics = dashboardData?.efficiencyMetric || {};

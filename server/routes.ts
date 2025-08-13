@@ -10,57 +10,230 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  // Auth routes (skip auth for demo)
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      // Mock user for demo
+      const mockUser = {
+        id: "demo-user-123",
+        email: "demo@example.com",
+        firstName: "Demo",
+        lastName: "User",
+        profileImageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      res.json(mockUser);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
     }
   });
 
-  // Dashboard data endpoint
-  app.get('/api/dashboard', isAuthenticated, async (req: any, res) => {
+  // Dashboard data endpoint (skip auth for demo)
+  app.get('/api/dashboard', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = "demo-user-123"; // Mock user ID for demo
       
-      // Get efficiency metric
-      const efficiencyMetric = await storage.getLatestEfficiencyMetric(userId);
+      // Mock data for demo
+      const mockDashboardData = {
+        efficiencyMetric: {
+          id: "metric-1",
+          userId: userId,
+          efficiencyScore: 78,
+          timeSaved: "12.4",
+          activeTools: 4,
+          calculatedAt: new Date(),
+        },
+        integrations: [
+          {
+            id: "int-1",
+            userId: userId,
+            platform: "slack",
+            isActive: true,
+            lastSyncAt: new Date(Date.now() - 5 * 60 * 1000), // 5 minutes ago
+            createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 days ago
+            updatedAt: new Date(),
+          },
+          {
+            id: "int-2",
+            userId: userId,
+            platform: "gmail",
+            isActive: true,
+            lastSyncAt: new Date(Date.now() - 15 * 60 * 1000), // 15 minutes ago
+            createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
+            updatedAt: new Date(),
+          },
+          {
+            id: "int-3",
+            userId: userId,
+            platform: "google_drive",
+            isActive: true,
+            lastSyncAt: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
+            createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+            updatedAt: new Date(),
+          },
+          {
+            id: "int-4",
+            userId: userId,
+            platform: "notion",
+            isActive: false,
+            lastSyncAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+            createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000), // 10 days ago
+            updatedAt: new Date(),
+          },
+        ],
+        quickWins: [
+          {
+            id: "qw-1",
+            userId: userId,
+            title: "Reduce email response time",
+            description: "Average response time is 4.2 hours. Aim for under 2 hours to improve efficiency.",
+            impact: "high",
+            effort: "low",
+            estimatedTimeSaved: "2.1h/week",
+            category: "optimization",
+            platform: "gmail",
+            isCompleted: false,
+            createdAt: new Date(),
+          },
+          {
+            id: "qw-2",
+            userId: userId,
+            title: "Clean up duplicate files",
+            description: "Found 23 duplicate files in Google Drive wasting 1.2GB of storage space.",
+            impact: "medium",
+            effort: "low",
+            estimatedTimeSaved: "1.3h/week",
+            category: "cleanup",
+            platform: "google_drive",
+            isCompleted: false,
+            createdAt: new Date(),
+          },
+          {
+            id: "qw-3",
+            userId: userId,
+            title: "Optimize notification settings",
+            description: "Receiving 147 notifications daily causing context switching. Reduce by 60%.",
+            impact: "high",
+            effort: "medium",
+            estimatedTimeSaved: "3.2h/week",
+            category: "optimization",
+            platform: "slack",
+            isCompleted: false,
+            createdAt: new Date(),
+          },
+        ],
+        usageAnalytics: [
+          {
+            id: "ua-1",
+            userId: userId,
+            platform: "slack",
+            usagePercentage: 89,
+            status: "optimal",
+            lastActiveAt: new Date(Date.now() - 5 * 60 * 1000),
+            recordedAt: new Date(),
+          },
+          {
+            id: "ua-2",
+            userId: userId,
+            platform: "gmail",
+            usagePercentage: 76,
+            status: "needs_attention",
+            lastActiveAt: new Date(Date.now() - 15 * 60 * 1000),
+            recordedAt: new Date(),
+          },
+          {
+            id: "ua-3",
+            userId: userId,
+            platform: "google_drive",
+            usagePercentage: 45,
+            status: "underutilized",
+            lastActiveAt: new Date(Date.now() - 30 * 60 * 1000),
+            recordedAt: new Date(),
+          },
+          {
+            id: "ua-4",
+            userId: userId,
+            platform: "notion",
+            usagePercentage: 12,
+            status: "underutilized",
+            lastActiveAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+            recordedAt: new Date(),
+          },
+        ],
+        recentActivity: [
+          {
+            id: "ra-1",
+            userId: userId,
+            platform: "slack",
+            activity: "integration_synced",
+            description: "Successfully synced Slack workspace data",
+            createdAt: new Date(Date.now() - 5 * 60 * 1000),
+          },
+          {
+            id: "ra-2",
+            userId: userId,
+            platform: "gmail",
+            activity: "efficiency_calculated",
+            description: "Efficiency score updated to 78",
+            createdAt: new Date(Date.now() - 15 * 60 * 1000),
+          },
+          {
+            id: "ra-3",
+            userId: userId,
+            platform: "google_drive",
+            activity: "quick_win_generated",
+            description: "New recommendation: Clean up duplicate files",
+            createdAt: new Date(Date.now() - 25 * 60 * 1000),
+          },
+        ],
+      };
       
-      // Get integrations
-      const integrations = await storage.getUserIntegrations(userId);
-      
-      // Get quick wins
-      const quickWins = await storage.getUserQuickWins(userId);
-      
-      // Get usage analytics
-      const usageAnalytics = await storage.getUserUsageAnalytics(userId);
-      
-      // Get recent activity
-      const recentActivity = await storage.getUserRecentActivity(userId, 5);
-      
-      res.json({
-        efficiencyMetric,
-        integrations,
-        quickWins: quickWins.slice(0, 4), // Limit to 4 for dashboard
-        usageAnalytics,
-        recentActivity,
-      });
+      res.json(mockDashboardData);
     } catch (error) {
       console.error("Error fetching dashboard data:", error);
       res.status(500).json({ message: "Failed to fetch dashboard data" });
     }
   });
 
-  // Integration management
-  app.get('/api/integrations', isAuthenticated, async (req: any, res) => {
+  // Integration management (skip auth for demo)
+  app.get('/api/integrations', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const integrations = await storage.getUserIntegrations(userId);
-      res.json(integrations);
+      const userId = "demo-user-123";
+      
+      // Mock integrations data
+      const mockIntegrations = [
+        {
+          id: "int-1",
+          userId: userId,
+          platform: "slack",
+          isActive: true,
+          lastSyncAt: new Date(Date.now() - 5 * 60 * 1000), // 5 minutes ago
+          createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 days ago
+          updatedAt: new Date(),
+        },
+        {
+          id: "int-2",
+          userId: userId,
+          platform: "gmail",
+          isActive: true,
+          lastSyncAt: new Date(Date.now() - 15 * 60 * 1000), // 15 minutes ago
+          createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 days ago
+          updatedAt: new Date(),
+        },
+        {
+          id: "int-3",
+          userId: userId,
+          platform: "google_drive",
+          isActive: true,
+          lastSyncAt: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
+          createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+          updatedAt: new Date(),
+        },
+      ];
+      
+      res.json(mockIntegrations);
     } catch (error) {
       console.error("Error fetching integrations:", error);
       res.status(500).json({ message: "Failed to fetch integrations" });
