@@ -152,10 +152,25 @@
 
         <!-- Main Content Grid -->
         <div class="content-grid">
-          <!-- Left Column: Workflow Map & Quick Wins -->
+          <!-- Left Column: Critical Path & Workflow Map -->
           <div class="left-column">
+            <!-- Critical Path Status -->
+            <div class="card critical-path-card">
+              <div class="card-header">
+                <h3 class="card-title">🎯 Critical Path Focus</h3>
+                <button class="btn btn-ghost btn-sm">
+                  <i data-lucide="target"></i>
+                </button>
+              </div>
+              <div class="card-content">
+                <div id="criticalPathStatus">
+                  <!-- Critical path status will be rendered here -->
+                </div>
+              </div>
+            </div>
+
             <!-- Workflow Map -->
-            <div class="card workflow-map-card">
+            <div class="card workflow-map-card" data-feature="workflow-map">
               <div class="card-header">
                 <h3 class="card-title">Workflow Map</h3>
                 <button class="btn btn-ghost btn-sm">
@@ -264,6 +279,7 @@
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <script src="auth.js"></script>
     <script src="api.js"></script>
+    <script src="critical-path-manager.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
