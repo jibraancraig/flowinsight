@@ -158,9 +158,20 @@
             <div class="card critical-path-card">
               <div class="card-header">
                 <h3 class="card-title">🎯 Critical Path Focus</h3>
-                <button class="btn btn-ghost btn-sm">
-                  <i data-lucide="target"></i>
-                </button>
+                <div class="card-actions">
+                  <button
+                    class="btn btn-ghost btn-sm"
+                    onclick="testCriticalPathManager()"
+                  >
+                    <i data-lucide="target"></i>
+                  </button>
+                  <button
+                    class="btn btn-ghost btn-sm"
+                    onclick="forceRenderCriticalPath()"
+                  >
+                    <i data-lucide="refresh-cw"></i>
+                  </button>
+                </div>
               </div>
               <div class="card-content">
                 <div id="criticalPathStatus">

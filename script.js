@@ -977,6 +977,35 @@ function updateUserProfile() {
   }
 }
 
+// Test functions for critical path
+function testCriticalPathManager() {
+  console.log("Testing critical path manager...")
+  if (window.criticalPathManager) {
+    console.log("Critical path manager found:", window.criticalPathManager)
+    window.criticalPathManager.testCriticalPath()
+  } else {
+    console.error("Critical path manager not found!")
+    // Try to initialize it
+    if (typeof CriticalPathManager !== 'undefined') {
+      console.log("CriticalPathManager class found, creating instance...")
+      window.criticalPathManager = new CriticalPathManager()
+    } else {
+      console.error("CriticalPathManager class not found!")
+    }
+  }
+}
+
+function forceRenderCriticalPath() {
+  console.log("Forcing critical path render...")
+  if (window.criticalPathManager) {
+    window.criticalPathManager.renderCriticalPathStatus()
+  } else {
+    console.error("Critical path manager not available!")
+  }
+}
+
 // Export for global access
 window.dashboardManager = dashboardManager
 window.toast = toast
+window.testCriticalPathManager = testCriticalPathManager
+window.forceRenderCriticalPath = forceRenderCriticalPath

@@ -1265,6 +1265,11 @@ body {
   border-left: 4px solid var(--primary-blue);
 }
 
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .critical-path-header {
   display: flex;
   justify-content: space-between;
